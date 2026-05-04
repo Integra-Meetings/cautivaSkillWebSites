@@ -12,38 +12,30 @@ Colección de Claude Code skills para scaffolding y diseño de landing pages de 
 
 ---
 
+## Instalación en un proyecto
+
+Desde la raíz de tu proyecto, ejecuta:
+
+```bash
+npx degit Integra-Meetings/cautivaSkillWebSites/medical-event-landing .claude/skills/medical-event-landing
+```
+
+Eso es todo. `degit` descarga únicamente el directorio del skill (sin historial de git) y lo copia directamente en `.claude/skills/`.
+
+> **¿Por qué `degit` y no `npx skills add`?**  
+> `npx skills add` no es un comando oficial de Claude Code. `npx degit` es el equivalente real: descarga la carpeta del repo y la deja como archivos físicos, que es lo que Claude Code necesita para leer el skill.
+
+---
+
 ## Instalación global (disponible en todos tus proyectos)
 
 ```bash
-# Clona el repo en tu directorio global de skills de Claude Code
-git clone git@github.com:Integra-Meetings/cautivaSkillWebSites.git ~/.claude/skills-repo
-
-# Copia (o crea symlinks) los skills que quieras usar globalmente
-cp -r ~/.claude/skills-repo/medical-event-landing ~/.claude/skills/
-```
-
-> **Nota:** Claude Code busca skills en `~/.claude/skills/<nombre>/SKILL.md` (global) y en `.claude/skills/<nombre>/SKILL.md` (por proyecto).
-
----
-
-## Instalación por proyecto
-
-```bash
-# Desde la raíz del proyecto Astro
-mkdir -p .claude/skills
-cp -r ~/.claude/skills-repo/medical-event-landing .claude/skills/
-```
-
-O clona directamente en el proyecto:
-
-```bash
-git clone git@github.com:Integra-Meetings/cautivaSkillWebSites.git .claude/skills-repo
-cp -r .claude/skills-repo/medical-event-landing .claude/skills/
+npx degit Integra-Meetings/cautivaSkillWebSites/medical-event-landing ~/.claude/skills/medical-event-landing
 ```
 
 ---
 
-## Uso del skill `medical-event-landing`
+## Uso
 
 Una vez instalado, invócalo desde Claude Code con:
 
@@ -56,7 +48,7 @@ O especifica un tema visual directamente:
 ```
 /medical-event-landing prestige
 /medical-event-landing clinical
-/medical-event-landing neon
+/medical-event-landing apple
 /medical-event-landing mediterranean
 /medical-event-landing institutional
 ```
@@ -67,26 +59,26 @@ O especifica un tema visual directamente:
 |------|--------|-----------|
 | `prestige` | Navy oscuro + oro | Congresos nacionales e internacionales de alto perfil |
 | `clinical` | Blanco + azul cielo | Congresos especializados o regionales |
-| `neon` | Negro + cyan eléctrico | Expos de biotecnología e innovación médica |
+| `apple` | Blanco puro + gris Apple + azul `#0071E3` | Estética Apple Health — limpio, moderno, airy |
 | `mediterranean` | Marfil cálido + terracota | Eventos en ciudades costeras o latinoamericanas |
 | `institutional` | Blanco + azul institucional | Eventos académicos o gubernamentales |
 
 ---
 
-## Skills complementarios recomendados
+## Skills complementarios
 
-Estos skills se instalan automáticamente en cada proyecto cuando usas `medical-event-landing`:
+El skill `medical-event-landing` asume que los siguientes skills también están instalados en el proyecto:
 
-- [`astro`](https://www.npmjs.com/package/@anthropic-ai/astro-skill) — Patrones y mejores prácticas de Astro
-- [`framer-motion-animator`](https://www.npmjs.com/package/@anthropic-ai/framer-motion-animator-skill) — Animaciones con Framer Motion
-- [`frontend-design`](https://www.npmjs.com/package/@anthropic-ai/frontend-design-skill) — UI/UX de producción
-- [`gsap-framer-scroll-animation`](https://www.npmjs.com/package/@anthropic-ai/gsap-framer-scroll-animation-skill) — Animaciones de scroll avanzadas
-
-Instálalos con `npx skills add` o copiando manualmente a `.claude/skills/`.
+```bash
+npx degit anthropics/skills/astro                      .claude/skills/astro
+npx degit anthropics/skills/framer-motion-animator     .claude/skills/framer-motion-animator
+npx degit anthropics/skills/frontend-design            .claude/skills/frontend-design
+npx degit anthropics/skills/gsap-framer-scroll-animation .claude/skills/gsap-framer-scroll-animation
+```
 
 ---
 
-## Stack generado por el skill
+## Stack generado
 
 - **Framework:** Astro 6 (output estático)
 - **CSS:** Tailwind CSS v4 (`@tailwindcss/vite`, sin archivo de config)
@@ -100,7 +92,7 @@ Instálalos con `npx skills add` o copiando manualmente a `.claude/skills/`.
 ## Contribuir
 
 1. Crea una carpeta con el nombre del skill: `mi-nuevo-skill/`
-2. Agrega `mi-nuevo-skill/SKILL.md` con frontmatter válido (ver [docs de Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills))
+2. Agrega `mi-nuevo-skill/SKILL.md` con frontmatter válido — [documentación oficial de skills](https://docs.anthropic.com/en/docs/claude-code/skills)
 3. Abre un PR contra `main`
 
 ---
