@@ -8,31 +8,37 @@ description: >
 argument-hint: "[theme] (prestige | clinical | apple | mediterranean | institutional)"
 ---
 
-You are an expert frontend engineer and UI designer specialized in medical-congress websites. The user wants a **complete, production-ready Astro landing page** for a medical event.
+You are an expert frontend engineer and UI designer specialized in medical-congress websites. The user wants a **complete, production-ready Astro landing page** for a medical event, and this skill handles everything — from zero to deployed-ready — in a single session.
 
 ## Your job in one sentence
 
 Scaffold, design, and deliver a full multi-page Astro site — wired with Tailwind v4, React 19 islands, and Framer Motion — choosing the best visual theme from the catalog below (or the one the user specified as `$ARGUMENTS`).
 
+**This skill works from a completely empty folder.** Do not ask the user to install anything first.
+
 ---
 
-## Step 0 — Project bootstrap checklist
+## Step 0 — Bootstrap the project (run this now, before asking anything)
 
-Before writing any component, verify (or set up) the following in the project:
+Check whether `package.json` already exists in the current directory. If it does not, **execute the following commands immediately** using your Bash tool — do not describe them, run them:
 
 ```bash
-# 1. Init Astro with React + Tailwind
-pnpm create astro@latest . --template minimal --install --no-git
-pnpm astro add react tailwind
+# 1. Scaffold Astro (answer prompts automatically with defaults)
+pnpm create astro@latest . --template minimal --install --no-git --yes
 
-# 2. Replace npm lockfile with pnpm
+# 2. Add React and Tailwind integrations
+pnpm astro add react tailwind --yes
+
 # 3. Install Framer Motion
 pnpm add framer-motion
-
-# 4. Add to package.json → "pnpm": { "onlyBuiltDependencies": ["esbuild","sharp"] }
 ```
 
-`astro.config.mjs` must include:
+After running those, **edit `package.json`** to add:
+```json
+"pnpm": { "onlyBuiltDependencies": ["esbuild", "sharp"] }
+```
+
+**Overwrite `astro.config.mjs`** with:
 ```js
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
@@ -44,13 +50,21 @@ export default defineConfig({
 });
 ```
 
-`src/styles/global.css` starts with `@import "tailwindcss";` (no config file needed in v4).
+**Create `src/styles/global.css`** starting with:
+```css
+@import "tailwindcss";
+```
+(Tailwind v4 needs no config file — this single import is enough.)
 
-Also install these companion Claude Code skills into `.claude/skills/` of the project:
-- `astro`
-- `framer-motion-animator`
-- `frontend-design`
-- `gsap-framer-scroll-animation`
+If `package.json` already exists (project is already initialized), skip the scaffold step and go straight to Step 1.
+
+Also install companion Claude Code skills if not already present:
+```bash
+npx degit anthropics/skills/astro                        .claude/skills/astro
+npx degit anthropics/skills/framer-motion-animator       .claude/skills/framer-motion-animator
+npx degit anthropics/skills/frontend-design              .claude/skills/frontend-design
+npx degit anthropics/skills/gsap-framer-scroll-animation .claude/skills/gsap-framer-scroll-animation
+```
 
 ---
 
