@@ -6,26 +6,51 @@ Colección de Claude Code skills para scaffolding y diseño de landing pages de 
 
 ## Skills disponibles
 
-| Skill | Descripción |
-|-------|-------------|
-| [`medical-event-landing`](./medical-event-landing/SKILL.md) | Landing page completa para congresos y expos médicas (Astro + Tailwind v4 + React + Framer Motion) |
+| Skill | Descripción | Requiere |
+|-------|-------------|---------|
+| [`medical-event-landing`](./medical-event-landing/SKILL.md) | Scaffoldea y diseña una landing page completa desde carpeta vacía | — |
+| [`pdf-to-interactive-program`](./pdf-to-interactive-program/SKILL.md) | Lee el PDF del programa y lo convierte en un programa interactivo React con tabs por día, columnas por salón y animaciones Framer | `medical-event-landing` |
+| [`update-program-from-pdf`](./update-program-from-pdf/SKILL.md) | Re-analiza el PDF y actualiza solo las sesiones que cambiaron (diff mínimo) | `pdf-to-interactive-program` |
+
+### Flujo típico de un proyecto
+
+```
+1. /medical-event-landing apple      → genera todo el sitio Astro
+2. /pdf-to-interactive-program       → convierte el PDF en programa interactivo
+3. /update-program-from-pdf          → cuando el PDF del congreso se actualiza
+```
 
 ---
 
 ## Instalación rápida
 
-### En un proyecto individual
-
-Desde la raíz de tu proyecto (puede ser una carpeta vacía):
+### Instalar un skill individual
 
 ```bash
+# medical-event-landing
 npx degit Integra-Meetings/cautivaSkillWebSites/medical-event-landing .claude/skills/medical-event-landing
+
+# pdf-to-interactive-program
+npx degit Integra-Meetings/cautivaSkillWebSites/pdf-to-interactive-program .claude/skills/pdf-to-interactive-program
+
+# update-program-from-pdf
+npx degit Integra-Meetings/cautivaSkillWebSites/update-program-from-pdf .claude/skills/update-program-from-pdf
+```
+
+### Instalar los tres de una vez
+
+```bash
+for skill in medical-event-landing pdf-to-interactive-program update-program-from-pdf; do
+  npx degit Integra-Meetings/cautivaSkillWebSites/$skill .claude/skills/$skill
+done
 ```
 
 ### Global (disponible en todos tus proyectos)
 
 ```bash
-npx degit Integra-Meetings/cautivaSkillWebSites/medical-event-landing ~/.claude/skills/medical-event-landing
+for skill in medical-event-landing pdf-to-interactive-program update-program-from-pdf; do
+  npx degit Integra-Meetings/cautivaSkillWebSites/$skill ~/.claude/skills/$skill
+done
 ```
 
 > `npx degit` descarga solo la carpeta del skill como archivos reales — sin symlinks, sin historial de git. Es lo que Claude Code necesita para detectar el skill.
@@ -116,6 +141,56 @@ Si ya tienes el proyecto Astro inicializado y solo quieres cambiar el tema visua
 Rediseña el sitio actual con el tema Mediterranean Sun.
 Mantén todos los datos y contenido, solo cambia la paleta, tipografía y animaciones.
 ```
+
+---
+
+### Convertir el PDF del programa en programa interactivo
+
+Con el sitio ya generado y el PDF en `public/files/`:
+
+```
+/pdf-to-interactive-program
+```
+
+Claude lee el PDF automáticamente, extrae todos los horarios, salones y ponentes, y reemplaza el iframe estático por un programa interactivo React con:
+- Tabs por día con transición animada
+- Columnas por salón (desktop) / línea de tiempo (mobile)
+- Sesiones con color según tipo (magistral, taller, simposio, receso…)
+- Cards expandibles con ponente y horario
+
+Si el PDF está en una ruta no estándar:
+
+```
+/pdf-to-interactive-program public/files/mi-programa-v2.pdf
+```
+
+---
+
+### Actualizar el programa cuando cambia el PDF
+
+Cuando el congreso actualiza el programa y tienes un PDF nuevo:
+
+```
+/update-program-from-pdf
+```
+
+Claude compara el PDF con los datos actuales, te muestra exactamente qué cambió (sesiones nuevas, modificadas, eliminadas) y espera tu confirmación antes de tocar nada:
+
+```
+📋 Program diff — 6 changes found
+✅ UNCHANGED   38 sessions
+➕ ADDED        3 sessions
+  · Día 2 · 11:30 · Taller de Sutura Avanzada (Salón B)
+  ...
+✏️  MODIFIED    2 sessions
+  · Día 1 · 14:00 · Simposio de Cirugía [ponente actualizado]
+  ...
+🗑️  REMOVED     1 session
+  · Día 3 · 17:00 · Sesión cancelada
+Proceed with update?
+```
+
+Solo edita `src/data/program.ts` — el componente React no se toca.
 
 ---
 
