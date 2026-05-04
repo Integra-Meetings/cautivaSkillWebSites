@@ -5,7 +5,7 @@ description: >
   Use this skill when the user asks to create, scaffold, or redesign a landing page for
   a medical event, congress, expo, or conference. Provides multiple design themes,
   enforces atomic design structure, and wires Tailwind v4 + React + Framer Motion.
-argument-hint: "[theme] (prestige | clinical | neon | mediterranean | biotech)"
+argument-hint: "[theme] (prestige | clinical | apple | mediterranean | institutional)"
 ---
 
 You are an expert frontend engineer and UI designer specialized in medical-congress websites. The user wants a **complete, production-ready Astro landing page** for a medical event.
@@ -110,20 +110,29 @@ Text        #0A1128  (almost black)  /  #6B7A99 (muted)
 
 ---
 
-### Theme 3 · NEON BIOTECH *(near-black + cyan + electric)*
-> *Innovation, science, cutting-edge. For biotech expos and research congresses.*
+### Theme 3 · APPLE MEDICAL *(pure white + space gray + vivid blue)*
+> *Clarity, precision, trust. The language of Apple Health applied to a medical congress — generous white space, crisp typography, and restrained motion.*
 
 ```
-Background  #020C14  (near-black)
-Surface     #071825  (dark teal surface)
-Primary     #00D4FF  (electric cyan)
-Accent      #8B5CF6  (violet)
-Text        #E0F7FF  (light cyan) /  #4B8FA6 (muted)
+Background  #FBFBFD  (Apple off-white)
+Surface     #FFFFFF  (pure white card)
+Surface-2   #F5F5F7  (light gray section bg)
+Primary     #0071E3  (Apple blue)
+Accent      #34C759  (Apple green — vitality)  /  #FF3B30 (Apple red — urgency)
+Stroke      #D2D2D7  (hairline dividers)
+Text        #1D1D1F  (Apple near-black)  /  #6E6E73 (Apple muted gray)
 ```
 
-**Typography mood:** Mono display (e.g. Space Mono) for headings + Inter for body  
-**Animation style:** Scanline / data-stream effect on hero; neon glow pulses; fast snappy transitions (ease: [0.76, 0, 0.24, 1])  
-**Signature detail:** Animated grid-dot background (CSS background-image); glowing neon border on active elements; terminal-style stat counters
+**Typography mood:** SF Pro-inspired display (use Inter or Figtree as web substitute) — large, tight tracking, weight contrast between heading and body. Headlines at 5xl–8xl with `font-weight: 700` and `letter-spacing: -0.03em`.  
+**Animation style:** Apple-like fluid transitions — `ease: [0.25, 0.1, 0, 1]` (Apple's custom easing). Hero: content fades in with subtle upward drift (no parallax). Cards lift `y: -4px` on hover with a soft shadow increase. Sections reveal with `opacity 0→1` + `translateY 20→0` staggered. NO scanlines, NO glows, NO particles. Restraint is the aesthetic.  
+**Signature detail:**
+- Navbar: frosted glass `backdrop-blur-2xl bg-white/80` with `border-b border-gray-200/60` on scroll — identical to apple.com
+- Hero: full-bleed white section, enormous bold headline, one vivid `#0071E3` CTA pill button, a single high-quality medical photograph right-aligned
+- Cards: pure white with `box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04)` — no colored borders, shadow defines depth
+- Section rhythm: alternating white (`#FBFBFD`) and light gray (`#F5F5F7`) backgrounds create breathing room without heavy dividers
+- Stats: huge numbers (`text-6xl font-bold text-[#1D1D1F]`) with a thin `#0071E3` underline accent
+- Buttons: pill-shaped (`rounded-full`), filled blue or black, zero border-radius exceptions
+- Iconography: SF Symbols style — thin stroke, `1.5px`, neutral gray, no fills
 
 ---
 
